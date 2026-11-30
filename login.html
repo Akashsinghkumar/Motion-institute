@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Motion Institute Student Portal — Sign in to access mock test results, study material, DPPs, attendance, and fee status." />
+  <link rel="icon" type="image/webp" href="assets/motion-logo.webp" />
+  <title>Student Login &amp; Portal | Motion Institute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-ring"></div>
+      <img src="assets/motion-logo.webp" alt="Motion Institute" class="preloader-logo" />
+    </div>
+  </div>
+
+  <div class="announcement">
+    <span>Admissions open for 2027 batches</span>
+    <a href="contact.html#enquiry">Book a free counselling session <span aria-hidden="true">&#8599;</span></a>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Motion Institute home">
+      <img class="brand-logo" src="assets/motion-logo.webp" alt="Motion Institute" />
+    </a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="about.html">About</a>
+      <a href="results.html">Results</a>
+      <a href="faculty.html">Faculty</a>
+      <a href="campus.html">Campus</a>
+      <a href="contact.html">Contact</a>
+      <a class="nav-login active" href="login.html">Student Login</a>
+      <a class="nav-cta" href="contact.html#enquiry">Enquire Now <span>&#8599;</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="portal-section" id="portal-auth">
+      <div class="portal-copy">
+        <span class="eyebrow light"><span class="eyebrow-dot"></span> STUDENT PORTAL</span>
+        <h1>Track your classes,<br><em>tests &amp; progress</em><br>in one place.</h1>
+        <p>Sign in with your Motion Institute Roll Number or registered email to view mock test analytics, download DPPs, check attendance, and manage fee receipts.</p>
+        <ul class="portal-perks">
+          <li>CBT Mock Test Analytics</li>
+          <li>Chapter-Wise DPP PDFs</li>
+          <li>Daily Class &amp; Attendance</li>
+          <li>Fee &amp; Scholarship Receipts</li>
+        </ul>
+      </div>
+
+      <div class="portal-card">
+        <div class="portal-tabs" role="tablist">
+          <button class="portal-tab active" type="button" data-portal-tab="signin">Student Sign In</button>
+          <button class="portal-tab" type="button" data-portal-tab="register">Activate Portal</button>
+        </div>
+
+        <form id="student-login-form">
+          <div class="portal-field">
+            <label for="login-id">Email Address</label>
+            <input id="login-id" name="loginId" type="email" placeholder="e.g. student@example.com" required />
+          </div>
+          <div class="portal-field">
+            <label for="login-pass">Password</label>
+            <div class="pass-wrap">
+              <input id="login-pass" name="password" type="password" minlength="8" placeholder="Enter your password" required />
+              <button class="pass-toggle" type="button" data-toggle-pass="login-pass">Show</button>
+            </div>
+          </div>
+          <div class="portal-row">
+            <label><input type="checkbox" id="remember-me" checked /> Remember me</label>
+            <button class="portal-link" type="button" id="forgot-pass-btn">Forgot password?</button>
+          </div>
+          <div class="portal-actions">
+            <button class="btn btn-primary" type="submit" id="login-submit-btn">Sign In to Portal <span>→</span></button>
+            <button class="btn btn-dark" type="button" id="demo-login-btn">Try Demo Student Dashboard <span>↗</span></button>
+          </div>
+          <p class="portal-msg" id="login-msg"></p>
+        </form>
+
+        <form id="student-register-form" style="display:none">
+          <div class="portal-field">
+            <label for="reg-name">Student Full Name</label>
+            <input id="reg-name" name="fullName" type="text" placeholder="Enter full name" required />
+          </div>
+          <div class="portal-field">
+            <label for="reg-email">Email Address</label>
+            <input id="reg-email" name="email" type="email" placeholder="student@example.com" required />
+          </div>
+          <div class="portal-field">
+            <label for="reg-batch">Enrolled Batch</label>
+            <select id="reg-batch" name="batch" required>
+              <option value="">Select batch</option>
+              <option>JEE Main + Advanced (2027)</option>
+              <option>NEET UG Medical (2027)</option>
+              <option>Class 12th Board Batch</option>
+              <option>Class 10th Board Batch</option>
+              <option>Foundation Program</option>
+              <option>JEE Dropper Batch</option>
+            </select>
+          </div>
+          <div class="portal-field">
+            <label for="reg-pass">Create Password</label>
+            <div class="pass-wrap">
+              <input id="reg-pass" name="regPassword" type="password" minlength="8" placeholder="Minimum 8 characters" required />
+              <button class="pass-toggle" type="button" data-toggle-pass="reg-pass">Show</button>
+            </div>
+          </div>
+          <div class="portal-actions">
+            <button class="btn btn-primary" type="submit" id="reg-submit-btn">Create Student Account <span>→</span></button>
+          </div>
+          <p class="portal-msg" id="register-msg"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section dashboard-wrap" id="student-dashboard">
+      <div class="dash-header">
+        <div>
+          <span class="eyebrow light">STUDENT DASHBOARD</span>
+          <h2 id="dash-welcome">Welcome, Aarav Sharma</h2>
+          <p id="dash-meta">Roll No: MI-2027-0412 · JEE Main + Advanced (2027)</p>
+        </div>
+        <button class="btn btn-primary" type="button" id="logout-btn">Logout <span>→</span></button>
+      </div>
+
+      <div class="stats-4">
+        <div class="stat-box"><strong>94.2%</strong><span>Overall Attendance</span></div>
+        <div class="stat-box"><strong>91.4%</strong><span>Avg. Mock Score</span></div>
+        <div class="stat-box"><strong>AIR 245</strong><span>Latest All-India Mock</span></div>
+        <div class="stat-box"><strong>2 Sheets</strong><span>Pending DPPs</span></div>
+      </div>
+
+      <div class="dash-grid">
+        <article class="dash-panel">
+          <h3>Today's Class Schedule</h3>
+          <ul class="dash-list">
+            <li><div><strong>Physics · Electrostatics</strong><br><small>Dr. Arvind Sharma · Room 204</small></div><span class="dash-badge">09:00 AM</span></li>
+            <li><div><strong>Chemistry · Chemical Kinetics</strong><br><small>Prof. Neha Verma · Room 204</small></div><span class="dash-badge">11:00 AM</span></li>
+            <li><div><strong>Mathematics · Definite Integration</strong><br><small>Mr. Rahul Mehta · Room 204</small></div><span class="dash-badge">01:30 PM</span></li>
+          </ul>
+        </article>
+
+        <article class="dash-panel">
+          <h3>Study Material &amp; DPPs</h3>
+          <ul class="dash-list">
+            <li><div><strong>Physics DPP #14 — Gauss Law</strong><br><small>25 Solved + Practice Questions</small></div><button class="dash-badge portal-link dpp-btn" type="button">Open PDF</button></li>
+            <li><div><strong>Chemistry Module — Reaction Mechanisms</strong><br><small>Updated 2027 Edition</small></div><button class="dash-badge portal-link dpp-btn" type="button">Open PDF</button></li>
+            <li><div><strong>Maths PYQ Bank — Calculus (2015–2026)</strong><br><small>JEE Main &amp; Advanced Archive</small></div><button class="dash-badge portal-link dpp-btn" type="button">Open PDF</button></li>
+          </ul>
+        </article>
+
+        <article class="dash-panel">
+          <h3>Recent Mock Test Performance</h3>
+          <ul class="dash-list">
+            <li><div><strong>JEE Main Major Test #06</strong><br><small>Accuracy: 89% · Time: 2h 48m</small></div><span class="dash-badge">268 / 300</span></li>
+            <li><div><strong>JEE Advanced Pattern Paper #03</strong><br><small>Accuracy: 84% · Top 2% Batch</small></div><span class="dash-badge">148 / 180</span></li>
+            <li><div><strong>Chapter Quiz — Rotational Motion</strong><br><small>Accuracy: 95%</small></div><span class="dash-badge">95 / 100</span></li>
+          </ul>
+        </article>
+
+        <article class="dash-panel">
+          <h3>Fee &amp; Scholarship Status</h3>
+          <ul class="dash-list" id="enrolled-courses-list">
+            <li><div><strong>Merit Scholarship (MOST)</strong><br><small>Approved Tuition Fee Waiver</small></div><span class="dash-badge">50% Applied</span></li>
+            <li><div><strong>Installment 1 &amp; 2</strong><br><small>Receipt #MI-REC-8821</small></div><span class="dash-badge">Paid</span></li>
+            <li><div><strong>Next Academic Review</strong><br><small>Parent-Mentor Interaction</small></div><span class="dash-badge">20 Mar 2027</span></li>
+          </ul>
+        </article>
+      </div>
+      <p class="placeholder-note">Interactive demo student portal. Connect your backend authentication API (e.g., Firebase / Neon Auth / REST API) to serve live student records.</p>
+    </section>
+
+    <section class="checkout-section" id="checkout">
+      <div class="section-heading">
+        <div><span class="eyebrow">COURSE ENROLLMENT &amp; PAYMENT</span><h2>Register &amp; purchase <em>your course.</em></h2></div>
+        <p>Select a course to view complete syllabus inclusions, apply a scholarship code (try <strong>MOST20</strong> or <strong>SCHOLAR50</strong>), and complete payment.</p>
+      </div>
+
+      <div class="checkout-grid">
+        <form class="checkout-box" id="checkout-form">
+          <h3>1. Student &amp; Course Details</h3>
+          <div class="form-row">
+            <div class="portal-field">
+              <label for="pay-student-name">Student Full Name</label>
+              <input id="pay-student-name" type="text" placeholder="Enter student name" required />
+            </div>
+            <div class="portal-field">
+              <label for="pay-mobile">Mobile Number</label>
+              <input id="pay-mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number" required />
+            </div>
+          </div>
+          <div class="portal-field">
+            <label for="checkout-course">Select Course</label>
+            <select id="checkout-course" required>
+              <option value="jee-main">JEE Main Coaching (1 Year) — ₹65,000</option>
+              <option value="jee-advanced">JEE Advanced Coaching (1 Year) — ₹85,000</option>
+              <option value="jee-combo">JEE Main + Advanced (2 Years) — ₹1,45,000</option>
+              <option value="class-10">Class 10th Board Coaching (1 Year) — ₹25,000</option>
+              <option value="class-12">Class 12th Board Coaching (1 Year) — ₹35,000</option>
+              <option value="foundation">Foundation Program (1 Year) — ₹20,000</option>
+              <option value="jee-dropper">JEE Dropper Program (1 Year) — ₹75,000</option>
+            </select>
+          </div>
+
+          <h3 style="margin-top:22px">2. Payment Method</h3>
+          <div class="pay-methods" role="tablist">
+            <button class="pay-method-btn active" type="button" data-pay-method="upi">UPI / GPay / PhonePe</button>
+            <button class="pay-method-btn" type="button" data-pay-method="card">Debit / Credit Card</button>
+            <button class="pay-method-btn" type="button" data-pay-method="netbanking">Net Banking / EMI</button>
+          </div>
+
+          <div id="pay-fields-upi">
+            <div class="portal-field">
+              <label for="upi-id">UPI ID / VPA</label>
+              <input id="upi-id" type="text" placeholder="e.g. student@okicici or 9876543210@ybl" />
+            </div>
+          </div>
+
+          <div id="pay-fields-card" style="display:none">
+            <div class="portal-field">
+              <label for="card-num">Card Number</label>
+              <input id="card-num" type="text" maxlength="19" placeholder="XXXX XXXX XXXX XXXX" />
+            </div>
+            <div class="form-row">
+              <div class="portal-field"><label for="card-exp">Expiry (MM/YY)</label><input id="card-exp" type="text" maxlength="5" placeholder="08/29" /></div>
+              <div class="portal-field"><label for="card-cvv">CVV</label><input id="card-cvv" type="password" maxlength="4" placeholder="***" /></div>
+            </div>
+          </div>
+
+          <div id="pay-fields-netbanking" style="display:none">
+            <div class="portal-field">
+              <label for="bank-select">Select Bank / EMI Plan</label>
+              <select id="bank-select">
+                <option>State Bank of India (Net Banking)</option>
+                <option>HDFC Bank (Net Banking / 6M No-Cost EMI)</option>
+                <option>ICICI Bank (Net Banking / 6M No-Cost EMI)</option>
+                <option>Axis Bank (Net Banking)</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;margin-top:10px" type="submit" id="pay-submit-btn">Pay &amp; Complete Enrollment <span>→</span></button>
+          <p class="portal-msg" id="checkout-msg"></p>
+        </form>
+
+        <aside class="checkout-box">
+          <h3>Course Summary &amp; Inclusions</h3>
+          <div id="checkout-course-details" class="catalog-meta"></div>
+
+          <div class="portal-field" style="margin-top:16px">
+            <label for="promo-code">Scholarship / Promo Code</label>
+            <div class="promo-row">
+              <input id="promo-code" type="text" placeholder="Enter MOST20 or SCHOLAR50" />
+              <button class="btn btn-dark" type="button" id="apply-promo-btn" style="padding:10px 16px">Apply</button>
+            </div>
+          </div>
+
+          <ul class="summary-list">
+            <li><span>Course Tuition Fee</span><strong id="sum-fee">₹65,000</strong></li>
+            <li><span>Scholarship / Discount</span><strong id="sum-discount">- ₹0</strong></li>
+            <li><span>Study Material &amp; CBT Portal</span><strong>Included</strong></li>
+          </ul>
+          <div class="summary-total">
+            <span>Total Payable</span>
+            <span id="sum-total">₹65,000</span>
+          </div>
+
+          <div class="receipt-box" id="payment-receipt">
+            <strong>Payment Successful — Enrollment Confirmed!</strong>
+            <div id="receipt-details" style="margin-top:8px"></div>
+          </div>
+          <p class="placeholder-note">Demo payment gateway for UI demonstration. Connect Razorpay / Cashfree / Stripe before accepting live payments.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <a class="brand brand-footer" href="index.html" aria-label="Motion Institute home">
+          <img class="brand-logo" src="assets/motion-logo.webp" alt="Motion Institute" />
+        </a>
+        <p>Empowering students through quality education, expert mentorship and comprehensive academic preparation.</p>
+        <div class="footer-socials" aria-label="Social media">
+          <a class="social-yt" href="contact.html" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="#FFFFFF" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="contact.html" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="contact.html" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+          <a href="contact.html" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="faculty.html">Faculty</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="campus.html">Campus</a></li>
+          <li><a href="login.html">Student Login</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Programs</h4>
+        <ul class="footer-links">
+          <li><a href="about.html#courses">JEE Main &amp; Advanced</a></li>
+          <li><a href="courses.html#fees">Course Fee Structure</a></li>
+          <li><a href="courses.html#scholarships">Scholarships</a></li>
+          <li><a href="contact.html#enquiry">Free Counselling</a></li>
+          <li><a href="contact.html#enquiry">2027 Batch Admissions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Admissions &amp; Contact</h4>
+        <ul class="footer-contact">
+          <li><strong>ADDRESS</strong>101, Knowledge Tower, Education Park, India</li>
+          <li><strong>HELPLINE</strong>+91 98765 43210 · Mon–Sat, 9 AM – 7 PM</li>
+          <li><strong>EMAIL</strong>admissions@motioninstitute.in</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Motion Institute. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a class="footer-top" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">BACK TO TOP &#8593;</a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
