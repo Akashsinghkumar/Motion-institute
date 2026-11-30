@@ -149,12 +149,46 @@ if (form) {
   });
 }
 
-// Logo Preloader
+// Logo Preloader (Refresh & Page Change)
 const preloader = document.getElementById("preloader");
 if (preloader) {
   const hidePreloader = () => preloader.classList.add("hidden");
-  window.addEventListener("load", () => setTimeout(hidePreloader, 350));
-  setTimeout(hidePreloader, 1800);
+  const showPreloader = () => preloader.classList.remove("hidden");
+
+  if (document.readyState === "complete") {
+    setTimeout(hidePreloader, 500);
+  } else {
+    window.addEventListener("load", () => setTimeout(hidePreloader, 500));
+  }
+  setTimeout(hidePreloader, 2200);
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) hidePreloader();
+  });
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.target === "_blank" || link.hasAttribute("download")) return;
+
+    const href = link.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("javascript:")) return;
+
+    try {
+      const targetUrl = new URL(link.href, window.location.href);
+      if (targetUrl.origin !== window.location.origin) return;
+      if (targetUrl.pathname === window.location.pathname && targetUrl.hash) return;
+    } catch {
+      return;
+    }
+
+    event.preventDefault();
+    showPreloader();
+    setTimeout(() => {
+      window.location.href = link.href;
+    }, 280);
+  });
 }
 
 // Scroll Reveal Animations
