@@ -189,9 +189,9 @@ a {
 .nav-links {
   display:flex;
   align-items:center;
-  gap:24px;
-  font-size:14.5px;
-  font-weight:700;
+  gap:40px;
+  font-size:20px;
+  font-weight:750;
   color:#536071
 }
 
@@ -2069,8 +2069,8 @@ a {
     height:46px
   }
   .nav-links {
-    gap:15px;
-    font-size:13px
+    gap:20px;
+    font-size:13.5px
   }
   .nav-links .nav-cta {
     padding:10px 14px
